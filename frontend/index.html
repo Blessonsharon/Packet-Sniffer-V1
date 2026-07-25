@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Packet Sniffer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"></div>
+                <h1>AG-SNIFF</h1>
+                <span class="badge">v1.0</span>
+            </div>
+
+            <div class="control-panel card">
+                <h2>Control Panel</h2>
+                <div class="form-group">
+                    <label for="interface-select">Network Interface</label>
+                    <select id="interface-select">
+                        <option value="" disabled selected>Loading interfaces...</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button id="btn-start" class="btn btn-primary" disabled>Start Sniffing</button>
+                    <button id="btn-stop" class="btn btn-danger" disabled>Stop</button>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Disconnected</span>
+                </div>
+            </div>
+
+            <div class="filters-card card">
+                <h2>Quick Filters</h2>
+                <div class="protocol-checkboxes">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filter-tcp" checked>
+                        <span class="checkmark tcp"></span> TCP
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filter-udp" checked>
+                        <span class="checkmark udp"></span> UDP
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filter-icmp" checked>
+                        <span class="checkmark icmp"></span> ICMP
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filter-arp" checked>
+                        <span class="checkmark arp"></span> ARP
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filter-dns" checked>
+                        <span class="checkmark dns"></span> DNS
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filter-http" checked>
+                        <span class="checkmark http"></span> HTTP/S
+                    </label>
+                </div>
+            </div>
+
+            <div class="chart-card card">
+                <h2>Protocol Share</h2>
+                <div class="chart-container">
+                    <canvas id="protocolChart"></canvas>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="stats-row">
+                <div class="stat-card card">
+                    <div class="stat-title">Total Packets</div>
+                    <div id="stat-total" class="stat-value">0</div>
+                    <div class="stat-meta">packets captured</div>
+                </div>
+                <div class="stat-card card">
+                    <div class="stat-title">Data Captured</div>
+                    <div id="stat-bytes" class="stat-value">0 B</div>
+                    <div class="stat-meta">payload size</div>
+                </div>
+                <div class="stat-card card">
+                    <div class="stat-title">Capture Rate</div>
+                    <div id="stat-rate" class="stat-value">0/s</div>
+                    <div class="stat-meta">packets per second</div>
+                </div>
+            </section>
+
+            <section class="log-section card">
+                <div class="log-header">
+                    <div class="log-title-group">
+                        <h2>Live Packet Stream</h2>
+                        <span class="live-pulse"></span>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search IP, protocol, payload...">
+                        <button id="btn-clear" class="btn btn-secondary">Clear Logs</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="packet-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Protocol</th>
+                                <th>Source IP</th>
+                                <th>Destination IP</th>
+                                <th>Length</th>
+                                <th>Summary</th>
+                            </tr>
+                        </thead>
+                        <tbody id="packet-tbody">
+                            <tr class="placeholder-row">
+                                <td colspan="6">Start sniffing to capture network traffic.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <div id="detail-drawer" class="detail-drawer">
+            <div class="drawer-header">
+                <h3>Packet Details</h3>
+                <button id="btn-close-drawer" class="btn-close">&times;</button>
+            </div>
+            <div class="drawer-content">
+                <div class="metadata-grid">
+                    <div class="meta-item"><strong>Time:</strong> <span id="detail-time">-</span></div>
+                    <div class="meta-item"><strong>Protocol:</strong> <span id="detail-proto" class="badge-proto">-</span></div>
+                    <div class="meta-item"><strong>Src IP:</strong> <span id="detail-src">-</span></div>
+                    <div class="meta-item"><strong>Dst IP:</strong> <span id="detail-dst">-</span></div>
+                    <div class="meta-item"><strong>Length:</strong> <span id="detail-len">-</span></div>
+                </div>
+                
+                <div class="payload-container">
+                    <h4>Decoded Payload</h4>
+                    <pre id="detail-payload" class="payload-box mono">No payload data</pre>
+                </div>
+
+                <div class="payload-container">
+                    <h4>Hex View</h4>
+                    <pre id="detail-hex" class="payload-box mono">No hex data</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

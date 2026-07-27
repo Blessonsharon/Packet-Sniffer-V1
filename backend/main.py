@@ -50,6 +50,18 @@ async def broadcast_packet(packet_data):
     for conn in disconnected:
         active_connections.remove(conn)
 
+@app.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    await websocket.accept()
+    active_connections.add(websocket)
+    try:
+        while True:
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        pass
+    finally:
+        active_connections.discard(websocket)
+
 @app.post("/api/start")
 async def start_sniffing(config: SniffConfig):
     global current_sniffer

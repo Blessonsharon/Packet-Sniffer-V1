@@ -57,6 +57,10 @@ A premium, interactive web-based network packet sniffer featuring a high-perform
    ```
 
 ### Running the Application
+
+You can run the packet sniffer in either Web Dashboard mode or Terminal UI (TUI) mode.
+
+#### Option A: Web Dashboard (High-Fidelity Interface)
 1. **Run as Administrator** (Low-level socket bindings require elevated privileges):
    * Open your command prompt/terminal as Administrator.
    * Run the FastAPI server:
@@ -66,3 +70,15 @@ A premium, interactive web-based network packet sniffer featuring a high-perform
 2. **Access the Web Dashboard**:
    * Open your browser and navigate to `http://127.0.0.1:8000`.
    * Select an adapter from the interface dropdown and click **Start Sniffing**.
+
+#### Option B: Terminal Dashboard (TUI)
+1. **Run the TUI directly in your terminal**:
+   ```bash
+   python backend/tui.py
+   ```
+2. **Select your network adapter index** from the printed list (e.g., `8` for Fallback Loopback or your physical Wi-Fi interface index).
+3. **Controls**:
+   * `P`: Pause / resume live capture.
+   * `C`: Clear capture buffers and statistics.
+   * `F`: Cycle through protocol filters (ALL, TCP, UDP, ICMP, ARP, DNS, HTTP, OTHER).
+   * `Q`: Safely stop engine and quit application.

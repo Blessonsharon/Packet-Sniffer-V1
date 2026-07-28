@@ -1,0 +1,14 @@
+﻿# Ads & Trackers (minimal list - see Pi-hole for full lists)
+doubleclick.net
+googleadservices.com
+ads.google.com
+adnxs.com
+googlesyndication.com
+scorecardresearch.com
+quantserve.com
+advertising.com
+rubiconproject.com
+pubmatic.com
+criteo.com
+taboola.com
+outbrain.com

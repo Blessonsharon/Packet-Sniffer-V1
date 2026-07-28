@@ -1,0 +1,2 @@
+﻿# Adult Content - placeholder (real lists available at e.g. hagezi.github.io)
+# Add domains here or load from a third-party blocklist

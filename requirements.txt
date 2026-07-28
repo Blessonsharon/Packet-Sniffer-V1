@@ -2,3 +2,9 @@ fastapi
 uvicorn
 scapy
 rich
+dnslib
+netifaces
+cryptography
+watchdog
+requests
+aiofiles

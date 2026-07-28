@@ -1,0 +1,15 @@
+﻿# Social Media Domains
+facebook.com
+instagram.com
+twitter.com
+x.com
+tiktok.com
+snapchat.com
+reddit.com
+pinterest.com
+tumblr.com
+linkedin.com
+discord.com
+whatsapp.com
+telegram.org
+threads.net

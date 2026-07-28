@@ -1,0 +1,11 @@
+﻿# Video Streaming
+netflix.com
+youtube.com
+hulu.com
+disneyplus.com
+primevideo.com
+hbomax.com
+peacocktv.com
+paramount.com
+twitch.tv
+crunchyroll.com

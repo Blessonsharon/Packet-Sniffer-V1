@@ -162,6 +162,18 @@ class PacketSniffer:
                 packet_info["dst_port"] = packet[UDP].dport
                 if packet_info["src_port"] == 53 or packet_info["dst_port"] == 53:
                     packet_info["protocol"] = "DNS"
+                    # Extract DNS query name and type
+                    if packet.haslayer(scapy.DNS):
+                        dns = packet[scapy.DNS]
+                        if dns.qr == 0 and dns.qdcount > 0 and dns.qd:  # query
+                            try:
+                                qname = dns.qd.qname
+                                if isinstance(qname, bytes):
+                                    qname = qname.decode("utf-8", errors="ignore").rstrip(".")
+                                packet_info["dns_query"] = qname
+                                packet_info["dns_qtype"] = int(dns.qd.qtype)
+                            except Exception:
+                                pass
                 elif packet_info["src_port"] == 67 or packet_info["dst_port"] == 67 or packet_info["src_port"] == 68 or packet_info["dst_port"] == 68:
                     packet_info["protocol"] = "DHCP"
             elif packet.haslayer(ICMP):
